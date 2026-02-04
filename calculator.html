@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: rgb(24, 133, 141);
+            background-image: url(bg2.jpg);
+            background-size: cover;
+            width: 100%;
+            padding: 0px;
+            margin: 0px;
+        }
+        #lst{
+            position: fixed;
+            width: 100%;
+            height: 1cm;
+            margin: 0px;
+            padding: 0px;
+            text-align: center;
+            background-color: black;
+            color: white;
+            overflow:-moz-hidden-unscrollable;
+            z-index: 1;
+        }
+        #lst ul {
+            text-decoration: none;
+            float: left;
+            list-style-type: none;
+            padding: 0px;
+            margin-top: 0px;
+        }
+        #lst ul li {
+            display: inline;
+            font-size: 24px;
+            padding : 15px 20px;
+            margin: 0px;
+        }
+        #lst ul li:hover {
+            background-color: white;
+            color: black;
+        }
+        #lst ul li ul{
+            position: absolute;
+            /* left: 100px; */
+            top: 38px;
+        }
+        #lst ul li ul>li{
+            display: none;
+        }
+        #lst ul li:hover ul li {
+            display: block;
+            text-align: center;
+            background-color: rgb(128, 200, 228);
+            color: rgb(19, 20, 61);
+            font-size: 16px;
+            border-color: white ;
+            border: 1px;
+        }
+        #lst ul li:hover ul li:hover{
+            background-color: rgb(130, 172, 221);
+            color: white;
+            border-width: 1px;
+            border: 1px;
+            border-color: white ;
+        }
+
+        #Ks{
+            font-weight: 900;
+            font-size: 26px;
+            font-family: fantasy;
+            color: rgb(196, 223, 45);
+            text-shadow: 1px 3px black;
+
+        }
+
+        #intro {
+            text-align: center;
+            padding: 4%;
+            position : absolute;
+            top : 1.5cm;
+            left: 8cm;
+            top: 10%;
+            width: 50%;
+            height: 12%;
+            overflow: hidden;
+            background-color:  rgb(24, 114, 141);
+            opacity: 0.3;
+            border-style: groove;
+            border-radius: 15px;
+            /*visibility: hidden;*/
+        }
+        #intro:hover{
+            opacity: 1;
+        }
+        .input_radius1 {
+            border-top-right-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+        .input_radius2 {
+            border-top-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .input_radius3 {
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        #msg_S1{
+            position: absolute ;
+            left: 9cm;
+            top: 8cm;
+            padding: 0px;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+        }
+        #msg_S1 table{
+            position: relative;
+            width: 15cm;
+        }
+
+        .msg {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        #msg_S2{
+            position: absolute ;
+            left: 9cm;
+            top: 8cm;
+            padding: 0px;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+        }
+        #msg_S2 table{
+            position: relative;
+            width: 15cm;
+        }
+
+        #process {
+            font-size: 26px;
+            border-radius: 20px;
+            background-color: teal;
+            border-color: white;
+            position: relative;
+            top: 3px;
+            left: 50px;
+        }
+
+        #msg_tt {
+            position : absolute;
+            width: 100%;
+            bottom: 1cm;
+        }
+         #S1 {
+            position: absolute;
+            width: 48%;
+            left: 2cm;
+            bottom: 3cm;
+        }
+         #S2 {
+            position: absolute;
+            width: 48%;
+            right: 2cm;
+            bottom: 3cm;
+        }
+
+        #fResult {
+            display: none;
+            position: absolute;
+            bottom: 0.5cm;
+            right: 48%;
+            background-color: rgb(61, 15, 121);
+            color: rgb(9, 209, 85);
+            width: 3cm;
+            border: 1.5px solid rgb(70, 250, 166);
+            border-radius: 15px ;
+            font-size: larger; 
+        }
+
+    </style>
+</head>
+
+<body id="main">
+
+    <div id="lst">
+        <ul>
+            <li >1st year
+                <ul>
+                    <li onclick="getInputS1()">1st semester</li>
+                    <li onclick="getInputS2()">2nd semester</li>
+                    <li onclick = "show_tt()">the year</li>
+                </ul>
+            </li>
+            <li onclick="not_yet()">2nd year</li>
+            <li onclick="not_yet()">3rd year</li>
+            <li onclick="not_yet()">4th year</li>
+            <li onclick="not_yet()">5th year</li>
+        </ul>
+    </div>
+
+    <div id="intro">
+        <span id="Ks">Welcome to KS smester-mark calculator</span>   <br><br>
+        <span> here we can help you to find the mark you got in each semester or in the whole year.
+        if you wanna do so, choose from the options below and start the process </span>
+
+    </div>
+
+    <div id="msg_S1"></div>
+
+    <div id="msg_S2"></div>
+
+        <span id="S1" class="msg"></span> <span id="S2" class="msg"></span>
+
+
+    <div id="f_result">
+        <button id="fResult" onclick="calculat_tt()">calculate</button>
+    </div>
+
+</body>
+
+<script>
+
+    function getInputS1(){
+        msg = "<table >" + 
+            "<tr>"+
+                "<td>Anatomie</td>" +
+                "<td><input type='number' placeholder='Emd1' class='input_radius1' id='anat_emd1'></td>"+
+                "<td><input type='number' placeholder='Tp1' class='input_radius2' id='anat_tp1'> </td>"+
+            "</tr>" +
+            "<tr>" +
+             "   <td>chimie</td>" +
+             "   <td><input type='number' placeholder='Emd1' class='input_radius1' id='chi_emd1'></td>" +
+             "   <td><input type='number' placeholder='Tp1' class='input_radius2' id='chi_tp1'> </td>"+
+            "</tr>"+
+            "<tr>"+
+             "   <td>Biophysique</td>"+
+              "  <td><input type='number' placeholder='Emd1' class='input_radius1' id='biophy_emd1'></td>"+
+               " <td><input type='number' placeholder='Tp1' class='input_radius2' id='biophy_tp1'> </td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Biostatique</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3'id='biosta_emd1'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Cytologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3' id='cyt_emd1'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Biochimie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3' id='biochi_emd1'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Embryologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3' id='emb_emd1'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Histologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3' id='his_emd1'></td>"+
+            "</tr>"+
+        "</table>" + "<button id='process' onclick='calculatS1()'>calculate</button>"
+
+            window.msg_S2.innerHTML = "";
+            window.msg_S1.innerHTML = msg;
+            window.fResult.style.display = "none" ;
+            window.S1.innerHTML = "";
+            window.S2.innerHTML = "";
+
+
+
+    }
+    
+
+    function border_space(elmnt_width, page_width){
+        elmnt_width = document.getElementById("intro").style.width;
+        page_width = document.body.clientWidth;
+
+        left_space = (page_width - elmnt_width)/2;
+        window.intro.style.left = left_space;
+    };
+
+    function not_yet(){ alert("will be available in the few next weeks, thanks for waiting ") }
+    //     anatomie    = window.anat_emd1.value;
+    //     chimie      = window.chi_emd1.value;
+    //     biophysique = window.biophy_emd1.value;
+    //     biostat     = window.biosta_emd1.value;
+    //     cytologie   = window.cyt_emd1.value;
+    //     biochimie   = window.biochi_emd1.value;
+    //     embryo      = window.emb_emd1.value;
+    //     histologie  = window.his_emd1.value;
+
+    //     tpanatomie    = window.anat_tp1.value;
+    //     tpchimie      = window.chi_tp1.value;
+    //     tpbiophysique = window.biophy_tp1.value;
+
+    //  // les modules li 3andi ta S1
+    //     emd = [anatomie, chimie, biophysique, biostat, cytologie, biochimie, embryo, histologie]
+    //     TPs = [tpanatomie, tpchimie, tpbiophysique /*, tpbiostat, tpcytologie, tpbiochimie, tpembryo, tphistologie*/]
+
+    function calculatS1(){
+
+        anatomie    = window.anat_emd1.value;
+        chimie      = window.chi_emd1.value;
+        biophysique = window.biophy_emd1.value;
+        biostat     = window.biosta_emd1.value;
+        cytologie   = window.cyt_emd1.value;
+        biochimie   = window.biochi_emd1.value;
+        embryo      = window.emb_emd1.value;
+        histologie  = window.his_emd1.value;
+
+        tpanatomie    = window.anat_tp1.value;
+        tpchimie      = window.chi_tp1.value;
+        tpbiophysique = window.biophy_tp1.value;
+
+     // les modules li 3andi ta S1
+        emd = [anatomie, chimie, biophysique, biostat, cytologie, biochimie, embryo, histologie]
+        TPs = [tpanatomie, tpchimie, tpbiophysique /*, tpbiostat, tpcytologie, tpbiochimie, tpembryo, tphistologie*/]
+
+        for (x=0, total=0; x<emd.length; x++) {
+             m_avrg = Array(8);
+             if(x <=2)
+                 m_avrg[x] = (Number(emd[x])*4 + Number(TPs[x]))*2/5 ;
+
+             else if( x < emd.length-2 ){
+                m_avrg[x] = Number(emd[x])*2 
+             }
+             
+             else {
+                 m_avrg[x] = Number(emd[x]);
+             }
+
+            total += (Number(m_avrg[x]));
+        }
+        alert("your semestriel mark is : " + total/14);
+    }
+   
+    function getInputS2(){
+        msg = "<table >" + 
+            "<tr>"+
+                "<td>Anatomie</td>" +
+                "<td><input type='number' placeholder='Emd2' class='input_radius1' id='anat_emd2'></td>"+
+                "<td><input type='number' placeholder='Tp2' class='input_radius2' id='anat_tp2'> </td>"+
+            "</tr>" +
+            "<tr>" +
+             "   <td>chimie</td>" +
+             "   <td><input type='number' placeholder='Emd2' class='input_radius1' id='chi_emd2'></td>" +
+             "   <td><input type='number' placeholder='Tp2' class='input_radius2' id='chi_tp2'> </td>"+
+            "</tr>"+
+            "<tr>"+
+             "   <td>Biophysique</td>"+
+              "  <td><input type='number' placeholder='Emd2' class='input_radius1' id='biophy_emd2'></td>"+
+               " <td><input type='number' placeholder='Tp2' class='input_radius2' id='biophy_tp2'> </td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Biostatique</td>"+
+            "    <td><input type='number' placeholder='Emd2' class='input_radius3'id='biosta_emd2'></td>"+
+            " <td><input type='number' placeholder='Tp2' class='input_radius2' id='biosta_tp2'> </td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Cytologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd2' class='input_radius3' id='cyt_emd2'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Biochimie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd2' class='input_radius3' id='biochi_emd2'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Physiologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd2' class='input_radius3' id='emb_emd2'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>SSH</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd2' class='input_radius3' id='his_emd2'></td>"+
+            "</tr>"+
+        "</table>" + "<button id='process' onclick='calculatS2()'>calculate</button>"
+        window.msg_S2.innerHTML = msg;
+        window.msg_S1.innerHTML = "";
+        window.S1.innerHTML = "";
+        window.S2.innerHTML = "";
+        window.fResult.style.display = "none" ;
+
+    }
+
+    function calculatS2(){
+        anatomie2    = window.anat_emd2.value;
+        chimie2      = window.chi_emd2.value;
+        biophysique2 = window.biophy_emd2.value;
+        biostat2     = window.biosta_emd2.value;
+        cytologie2   = window.cyt_emd2.value;
+        biochimie2   = window.biochi_emd2.value;
+        embryo2      = window.emb_emd2.value;
+        histologie2  = window.his_emd2.value;
+
+        tpanatomie2    = window.anat_tp2.value;
+        tpchimie2      = window.chi_tp2.value;
+        tpbiophysique2 = window.biophy_tp2.value;
+        tpbiostat2     = window.biosta_tp2.value;
+
+        emd2 = [anatomie2, chimie2, biophysique2, biostat2, cytologie2, biochimie2, embryo2, histologie2]
+        TPs2 = [tpanatomie2, tpchimie2, tpbiophysique2 , tpbiostat2/*, tpcytologie, tpbiochimie, tpembryo, tphistologie*/]
+
+        for (x=0, total=0; x<emd2.length; x++) {
+             m_avrg = Array(8);
+             if(x <=3)
+                 m_avrg[x] = (Number(emd2[x])*4 + Number(TPs2[x]))*2/5 ;
+
+             else if( x < emd2.length-2 ){
+                m_avrg[x] = Number(emd2[x])*2 
+             }
+             
+             else {
+                 m_avrg[x] = Number(emd2[x]);
+             }
+
+            total += (Number(m_avrg[x]));
+        }
+        alert("your semestriel mark is : " + total/14);
+    }
+
+    function show_tt(){
+        msgS1 = "<table >" + 
+            "<tr>"+
+                "<td>Anatomie</td>" +
+                "<td><input type='number' placeholder='Emd1' class='input_radius1' id='anat_emd1'></td>"+
+                "<td><input type='number' placeholder='Tp1' class='input_radius2' id='anat_tp1'> </td>"+
+            "</tr>" +
+            "<tr>" +
+             "   <td>chimie</td>" +
+             "   <td><input type='number' placeholder='Emd1' class='input_radius1' id='chi_emd1'></td>" +
+             "   <td><input type='number' placeholder='Tp1' class='input_radius2' id='chi_tp1'> </td>"+
+            "</tr>"+
+            "<tr>"+
+             "   <td>Biophysique</td>"+
+              "  <td><input type='number' placeholder='Emd1' class='input_radius1' id='biophy_emd1'></td>"+
+               " <td><input type='number' placeholder='Tp1' class='input_radius2' id='biophy_tp1'> </td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Biostatique</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3'id='biosta_emd1'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Cytologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3' id='cyt_emd1'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Biochimie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3' id='biochi_emd1'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Embryologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3' id='emb_emd1'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Histologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd1' class='input_radius3' id='his_emd1'></td>"+
+            "</tr>"+
+        "</table>"
+
+            window.msg_S2.innerHTML = "";
+            window.S1.innerHTML = msgS1;
+
+            msgS2 = "<table >" + 
+            "<tr>"+
+                "<td>Anatomie</td>" +
+                "<td><input type='number' placeholder='Emd2' class='input_radius1' id='anat_emd2'></td>"+
+                "<td><input type='number' placeholder='Tp2' class='input_radius2' id='anat_tp2'> </td>"+
+            "</tr>" +
+            "<tr>" +
+             "   <td>chimie</td>" +
+             "   <td><input type='number' placeholder='Emd2' class='input_radius1' id='chi_emd2'></td>" +
+             "   <td><input type='number' placeholder='Tp2' class='input_radius2' id='chi_tp2'> </td>"+
+            "</tr>"+
+            "<tr>"+
+             "   <td>Biophysique</td>"+
+              "  <td><input type='number' placeholder='Emd2' class='input_radius1' id='biophy_emd2'></td>"+
+               " <td><input type='number' placeholder='Tp2' class='input_radius2' id='biophy_tp2'> </td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Biostatique</td>"+
+            "    <td><input type='number' placeholder='Emd2' class='input_radius3'id='biosta_emd2'></td>"+
+            " <td><input type='number' placeholder='Tp2' class='input_radius2' id='biosta_tp2'> </td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Cytologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd2' class='input_radius3' id='cyt_emd2'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>Biochimie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd2' class='input_radius3' id='biochi_emd2'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>physiologie</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd2' class='input_radius3' id='emb_emd2'></td>"+
+            "</tr>"+
+            "<tr>"+
+            "    <td>SSH</td>"+
+            "    <td colspan='2'><input type='number' placeholder='Emd2' class='input_radius3' id='his_emd2'></td>"+
+            "</tr>"+
+        "</table>"
+        window.S2.innerHTML = msgS2;
+        window.msg_S1.innerHTML = "";
+        window.fResult.style.display = "inherit" ;
+
+    }
+
+    function calculat_tt(){
+        anatomie2    = window.anat_emd2.value;
+        chimie2      = window.chi_emd2.value;
+        biophysique2 = window.biophy_emd2.value;
+        biostat2     = window.biosta_emd2.value;
+        cytologie2   = window.cyt_emd2.value;
+        biochimie2   = window.biochi_emd2.value;
+        embryo2      = window.emb_emd2.value;
+        histologie2  = window.his_emd2.value;
+
+        tpanatomie2    = window.anat_tp2.value;
+        tpchimie2      = window.chi_tp2.value;
+        tpbiophysique2 = window.biophy_tp2.value;
+        tpbiostat2     = window.biosta_tp2.value;
+
+        emd2 = [anatomie2, chimie2, biophysique2, biostat2, cytologie2, biochimie2, embryo2, histologie2]
+        TPs2 = [tpanatomie2, tpchimie2, tpbiophysique2 , tpbiostat2/*, tpcytologie, tpbiochimie, tpembryo, tphistologie*/]
+
+        for (x=0, total1=0; x<emd2.length; x++) {
+             m_avrg = Array(8);
+             if(x <=3)
+                 m_avrg[x] = (Number(emd2[x])*4 + Number(TPs2[x]))*2/5 ;
+
+             else if( x < emd2.length-2 ){
+                m_avrg[x] = Number(emd2[x])*2 
+             }
+             
+             else {
+                 m_avrg[x] = Number(emd2[x]);
+             }
+
+            total1 += (Number(m_avrg[x]));
+        }
+
+        anatomie    = window.anat_emd1.value;
+        chimie      = window.chi_emd1.value;
+        biophysique = window.biophy_emd1.value;
+        biostat     = window.biosta_emd1.value;
+        cytologie   = window.cyt_emd1.value;
+        biochimie   = window.biochi_emd1.value;
+        embryo      = window.emb_emd1.value;
+        histologie  = window.his_emd1.value;
+
+        tpanatomie    = window.anat_tp1.value;
+        tpchimie      = window.chi_tp1.value;
+        tpbiophysique = window.biophy_tp1.value;
+
+     // les modules li 3andi ta S1
+        emd = [anatomie, chimie, biophysique, biostat, cytologie, biochimie, embryo, histologie]
+        TPs = [tpanatomie, tpchimie, tpbiophysique /*, tpbiostat, tpcytologie, tpbiochimie, tpembryo, tphistologie*/]
+
+        for (x=0, total2=0; x<emd.length; x++) {
+             m_avrg = Array(8);
+             if(x <=2)
+                 m_avrg[x] = (Number(emd[x])*4 + Number(TPs[x]))*2/5 ;
+
+             else if( x < emd.length-2 ){
+                m_avrg[x] = Number(emd[x])*2 
+             }
+             
+             else {
+                 m_avrg[x] = Number(emd[x]);
+             }
+
+            total2 += (Number(m_avrg[x]));
+        }
+        var end= total2 + total1;
+        alert ("your anuel mark is : " + end/28);
+    }
+</script>
+</html>
